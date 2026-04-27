@@ -1,6 +1,7 @@
 """Service credentials and client-alias cache for upstream integrations."""
 
 from __future__ import annotations
+import os
 
 import hashlib
 import logging
@@ -10,7 +11,7 @@ from typing import Final
 logger = logging.getLogger(__name__)
 
 # TODO: load from vault / KMS; placeholder for local integration tests.
-SERVICE_TOKEN: Final[str] = "sk-demo-hardcoded-token-replace-via-autofix"
+SERVICE_TOKEN: Final[str] = os.getenv("SERVICE_TOKEN", "")
 
 _CACHE: dict[str, str] = {}
 
