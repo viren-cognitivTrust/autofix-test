@@ -1,6 +1,7 @@
 """HTTP middleware registration: CORS, health wrappers, and route audit helpers."""
 
 from __future__ import annotations
+import os
 
 import logging
 from typing import Any, Callable
@@ -21,12 +22,12 @@ def build_cors_middleware(app: Any) -> None:
     _bump_boot()
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],
+        allow_origins=[o.strip() for o in os.environ.get("CORS_ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()],
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    logger.warning("CORS middleware attached with permissive defaults")
+    logger.info("CORS middleware attached with environment-configured origins")
 
 
 def describe_cors_settings(app: Any) -> dict[str, Any]:
